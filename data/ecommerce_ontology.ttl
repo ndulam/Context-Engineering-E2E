@@ -1,0 +1,165 @@
+@prefix : <http://ecommerce.example.com/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ─── Ontology Declaration ───────────────────────────────────────────────────
+<http://ecommerce.example.com/ontology>
+    a owl:Ontology ;
+    rdfs:label "MacBook E-Commerce Ontology" ;
+    rdfs:comment "Formal ontology for the MacBook sales e-commerce domain." .
+
+# ─── Classes (Entities) ──────────────────────────────────────────────────────
+:Customer a owl:Class ;
+    rdfs:label "Customer" ;
+    rdfs:comment "A person or organization that purchases products." .
+
+:Product a owl:Class ;
+    rdfs:label "Product" ;
+    rdfs:comment "A sellable item in the catalog." .
+
+:MacBook a owl:Class ;
+    rdfs:subClassOf :Product ;
+    rdfs:label "MacBook" ;
+    rdfs:comment "An Apple MacBook laptop product." .
+
+:Order a owl:Class ;
+    rdfs:label "Order" ;
+    rdfs:comment "A customer purchase transaction." .
+
+:Address a owl:Class ;
+    rdfs:label "Address" ;
+    rdfs:comment "A physical location for shipping or residency." .
+
+:Warranty a owl:Class ;
+    rdfs:label "Warranty" ;
+    rdfs:comment "A service agreement covering a product for a defined period." .
+
+:Return a owl:Class ;
+    rdfs:label "Return" ;
+    rdfs:comment "A request to send a product back and receive a refund." .
+
+:SupportTicket a owl:Class ;
+    rdfs:label "SupportTicket" ;
+    rdfs:comment "A customer support interaction record." .
+
+:ProductCategory a owl:Class ;
+    rdfs:label "ProductCategory" ;
+    rdfs:comment "A node in the product taxonomy hierarchy." .
+
+# ─── Object Properties (Relationships) ───────────────────────────────────────
+:places a owl:ObjectProperty ;
+    rdfs:domain :Customer ;
+    rdfs:range  :Order ;
+    rdfs:label  "places" ;
+    rdfs:comment "A customer initiates an order." .
+
+:contains a owl:ObjectProperty ;
+    rdfs:domain :Order ;
+    rdfs:range  :Product ;
+    rdfs:label  "contains" ;
+    rdfs:comment "An order includes one or more products." .
+
+:shipsTo a owl:ObjectProperty ;
+    rdfs:domain :Order ;
+    rdfs:range  :Address ;
+    rdfs:label  "ships to" ;
+    rdfs:comment "The destination address for an order." .
+
+:livesAt a owl:ObjectProperty ;
+    rdfs:domain :Customer ;
+    rdfs:range  :Address ;
+    rdfs:label  "lives at" ;
+    rdfs:comment "Primary residence address of the customer." .
+
+:coveredBy a owl:ObjectProperty ;
+    rdfs:domain :Product ;
+    rdfs:range  :Warranty ;
+    rdfs:label  "covered by" ;
+    rdfs:comment "Links a product to its active warranty." .
+
+:ownedBy a owl:ObjectProperty ;
+    rdfs:domain :Warranty ;
+    rdfs:range  :Customer ;
+    rdfs:label  "owned by" ;
+    rdfs:comment "Links a warranty to the customer who holds it." .
+
+:hasReturn a owl:ObjectProperty ;
+    rdfs:domain :Order ;
+    rdfs:range  :Return ;
+    rdfs:label  "has return" ;
+    rdfs:comment "An order may have an associated return." .
+
+:submits a owl:ObjectProperty ;
+    rdfs:domain :Customer ;
+    rdfs:range  :SupportTicket ;
+    rdfs:label  "submits" ;
+    rdfs:comment "A customer raises a support ticket." .
+
+:inCategory a owl:ObjectProperty ;
+    rdfs:domain :Product ;
+    rdfs:range  :ProductCategory ;
+    rdfs:label  "in category" ;
+    rdfs:comment "Places a product in the taxonomy hierarchy." .
+
+:childOf a owl:ObjectProperty ;
+    rdfs:domain :ProductCategory ;
+    rdfs:range  :ProductCategory ;
+    rdfs:label  "child of" ;
+    rdfs:comment "Taxonomy parent-child relationship." .
+
+# ─── Datatype Properties (Attributes) ────────────────────────────────────────
+:accountNumber a owl:DatatypeProperty ;
+    rdfs:domain :Customer ; rdfs:range xsd:string ; rdfs:label "account number" .
+
+:customerName a owl:DatatypeProperty ;
+    rdfs:domain :Customer ; rdfs:range xsd:string ; rdfs:label "name" .
+
+:email a owl:DatatypeProperty ;
+    rdfs:domain :Customer ; rdfs:range xsd:string ; rdfs:label "email" .
+
+:memberTier a owl:DatatypeProperty ;
+    rdfs:domain :Customer ; rdfs:range xsd:string ; rdfs:label "member tier" .
+
+:totalLifetimeValue a owl:DatatypeProperty ;
+    rdfs:domain :Customer ; rdfs:range xsd:decimal ; rdfs:label "total lifetime value" .
+
+:productSKU a owl:DatatypeProperty ;
+    rdfs:domain :Product ; rdfs:range xsd:string ; rdfs:label "SKU" .
+
+:productName a owl:DatatypeProperty ;
+    rdfs:domain :Product ; rdfs:range xsd:string ; rdfs:label "product name" .
+
+:chip a owl:DatatypeProperty ;
+    rdfs:domain :MacBook ; rdfs:range xsd:string ; rdfs:label "chip model" .
+
+:memoryGB a owl:DatatypeProperty ;
+    rdfs:domain :MacBook ; rdfs:range xsd:integer ; rdfs:label "memory GB" .
+
+:storageGB a owl:DatatypeProperty ;
+    rdfs:domain :MacBook ; rdfs:range xsd:integer ; rdfs:label "storage GB" .
+
+:orderDate a owl:DatatypeProperty ;
+    rdfs:domain :Order ; rdfs:range xsd:date ; rdfs:label "order date" .
+
+:orderStatus a owl:DatatypeProperty ;
+    rdfs:domain :Order ; rdfs:range xsd:string ; rdfs:label "status" .
+
+:orderTotal a owl:DatatypeProperty ;
+    rdfs:domain :Order ; rdfs:range xsd:decimal ; rdfs:label "total USD" .
+
+:warrantyType a owl:DatatypeProperty ;
+    rdfs:domain :Warranty ; rdfs:range xsd:string ; rdfs:label "warranty type" .
+
+:warrantyEndDate a owl:DatatypeProperty ;
+    rdfs:domain :Warranty ; rdfs:range xsd:date ; rdfs:label "end date" .
+
+:returnReason a owl:DatatypeProperty ;
+    rdfs:domain :Return ; rdfs:range xsd:string ; rdfs:label "return reason" .
+
+:ticketStatus a owl:DatatypeProperty ;
+    rdfs:domain :SupportTicket ; rdfs:range xsd:string ; rdfs:label "ticket status" .
+
+:ticketPriority a owl:DatatypeProperty ;
+    rdfs:domain :SupportTicket ; rdfs:range xsd:string ; rdfs:label "priority" .

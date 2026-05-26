@@ -1,0 +1,69 @@
+{
+  "asset_id": "ASSET-MB-001",
+  "asset_name": "macbook_sales",
+  "technical_metadata": {
+    "table_name": "macbook_sales",
+    "schema": "ecommerce",
+    "database": "sales_warehouse",
+    "columns": [
+      {"name": "order_id",      "type": "VARCHAR(20)",   "nullable": false, "primary_key": true,  "description": "Unique order identifier"},
+      {"name": "customer_id",   "type": "VARCHAR(20)",   "nullable": false, "foreign_key": "customers.id", "description": "Customer account number"},
+      {"name": "product_sku",   "type": "VARCHAR(30)",   "nullable": false, "foreign_key": "products.sku", "description": "Stock keeping unit"},
+      {"name": "serial_number", "type": "VARCHAR(20)",   "nullable": true,  "description": "MacBook serial number — assigned at fulfillment"},
+      {"name": "order_date",    "type": "TIMESTAMP",     "nullable": false, "description": "UTC timestamp when order was placed"},
+      {"name": "ship_date",     "type": "TIMESTAMP",     "nullable": true,  "description": "UTC timestamp when order shipped"},
+      {"name": "delivery_date", "type": "TIMESTAMP",     "nullable": true,  "description": "UTC timestamp when delivered"},
+      {"name": "price",         "type": "DECIMAL(10,2)", "nullable": false, "description": "Sale price in USD at purchase time"},
+      {"name": "status",        "type": "VARCHAR(20)",   "nullable": false, "description": "PLACED | SHIPPED | DELIVERED | RETURNED | CANCELLED"},
+      {"name": "ship_addr_id",  "type": "VARCHAR(20)",   "nullable": true,  "foreign_key": "addresses.id", "description": "Shipping address reference"},
+      {"name": "return_flag",   "type": "BOOLEAN",       "nullable": false, "description": "TRUE if this order has been returned"},
+      {"name": "return_date",   "type": "TIMESTAMP",     "nullable": true,  "description": "Return timestamp — NULL when not returned"}
+    ],
+    "row_count": 1250000,
+    "size_bytes": 450000000,
+    "format": "Parquet",
+    "partitioned_by": ["order_date"],
+    "compression": "SNAPPY",
+    "location": "s3://sales-data/ecommerce/macbook_sales/"
+  },
+  "operational_metadata": {
+    "last_updated": "2026-05-25T06:00:00Z",
+    "update_frequency": "hourly",
+    "pipeline_name": "macbook_sales_etl",
+    "pipeline_duration_avg_s": 45,
+    "pipeline_duration_p95_s": 120,
+    "error_rate_pct": 0.02,
+    "latency_p95_ms": 120,
+    "availability_pct": 99.8,
+    "upstream_sources": ["order_management_system", "fulfillment_service"],
+    "downstream_consumers": ["sales_dashboard", "finance_reporting", "customer_support_app"],
+    "sla_breach_count_30d": 0
+  },
+  "social_metadata": {
+    "owner": "data-platform-team",
+    "steward": "Alice Chen",
+    "contact_email": "data-platform@company.com",
+    "endorsements": ["finance-team", "sales-analytics", "executive-team"],
+    "rating": 4.7,
+    "rating_count": 42,
+    "usage_count_30d": 3420,
+    "unique_users_30d": 127,
+    "bookmarks": 34,
+    "tags": ["sales", "revenue", "macbook", "ecommerce", "certified", "golden-record"],
+    "certification": "CERTIFIED",
+    "certification_date": "2026-01-15"
+  },
+  "business_metadata": {
+    "domain": "Sales",
+    "subdomain": "Product Sales",
+    "business_owner": "VP of Sales - Jordan Lee",
+    "description": "Tracks all MacBook Air sales from placement through delivery and return. Primary source of truth for MacBook sales revenue.",
+    "sensitivity": "CONFIDENTIAL",
+    "data_product": "Sales Analytics",
+    "sla": "T+1 business day",
+    "regulatory_classification": "SOX-relevant",
+    "retention_policy_days": 2555,
+    "glossary_terms": ["Active Order", "Return Rate", "Net Revenue", "Delivered Sale"],
+    "related_assets": ["customer_profiles", "product_catalog", "warranty_registry", "support_tickets"]
+  }
+}

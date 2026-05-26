@@ -1,0 +1,180 @@
+{
+  "nodes": [
+    {
+      "id": "C-12345", "type": "Customer", "label": "Sanjeev Mohan",
+      "properties": {
+        "account_number": "12345", "name": "Sanjeev Mohan",
+        "email": "sanjeev@example.com", "member_since": "2019-03-14",
+        "tier": "Gold", "last_purchase_date": "2026-05-17",
+        "total_lifetime_value": 8750.00, "active": true
+      }
+    },
+    {
+      "id": "C-11111", "type": "Customer", "label": "Alice Chen",
+      "properties": {
+        "account_number": "11111", "name": "Alice Chen",
+        "email": "alice@example.com", "member_since": "2021-06-20",
+        "tier": "Silver", "last_purchase_date": "2026-05-10",
+        "total_lifetime_value": 3200.00, "active": true
+      }
+    },
+    {
+      "id": "C-22222", "type": "Customer", "label": "Bob Smith",
+      "properties": {
+        "account_number": "22222", "name": "Bob Smith",
+        "email": "bob@example.com", "member_since": "2023-01-05",
+        "tier": "Standard", "last_purchase_date": "2026-04-02",
+        "total_lifetime_value": 1299.00, "active": true
+      }
+    },
+    {
+      "id": "P-MBA13M5", "type": "Product", "label": "MacBook Air 13\" M5",
+      "properties": {
+        "sku": "MBA-13-M5-256-16", "name": "MacBook Air 13\" M5",
+        "chip": "Apple M5", "memory_gb": 16, "storage_gb": 256,
+        "color": "Midnight", "price_usd": 1299.00,
+        "os": "macOS Sequoia", "release_date": "2025-03-01"
+      }
+    },
+    {
+      "id": "P-MBA15M4", "type": "Product", "label": "MacBook Air 15\" M4",
+      "properties": {
+        "sku": "MBA-15-M4-512-24", "name": "MacBook Air 15\" M4",
+        "chip": "Apple M4", "memory_gb": 24, "storage_gb": 512,
+        "color": "Starlight", "price_usd": 1699.00,
+        "os": "macOS Sequoia", "release_date": "2024-11-15"
+      }
+    },
+    {
+      "id": "P-MBP14M4", "type": "Product", "label": "MacBook Pro 14\" M4 Pro",
+      "properties": {
+        "sku": "MBP-14-M4P-1TB-36", "name": "MacBook Pro 14\" M4 Pro",
+        "chip": "Apple M4 Pro", "memory_gb": 36, "storage_gb": 1024,
+        "color": "Space Black", "price_usd": 2499.00,
+        "os": "macOS Sequoia", "release_date": "2024-11-08"
+      }
+    },
+    {
+      "id": "O-99887", "type": "Order", "label": "Order #99887",
+      "properties": {
+        "order_id": "99887", "date": "2026-05-17",
+        "status": "DELIVERED", "total_usd": 1299.00,
+        "payment_method": "Apple Card", "channel": "apple.com"
+      }
+    },
+    {
+      "id": "O-99001", "type": "Order", "label": "Order #99001",
+      "properties": {
+        "order_id": "99001", "date": "2026-05-10",
+        "status": "DELIVERED", "total_usd": 1699.00,
+        "payment_method": "Visa", "channel": "store"
+      }
+    },
+    {
+      "id": "O-88500", "type": "Order", "label": "Order #88500",
+      "properties": {
+        "order_id": "88500", "date": "2026-04-02",
+        "status": "RETURNED", "total_usd": 1299.00,
+        "payment_method": "Mastercard", "channel": "apple.com"
+      }
+    },
+    {
+      "id": "ADDR-SF01", "type": "Address", "label": "123 Main St, San Francisco",
+      "properties": {
+        "id": "ADDR-SF01", "street": "123 Main Street", "city": "San Francisco",
+        "state": "CA", "zip": "94105", "country": "US"
+      }
+    },
+    {
+      "id": "ADDR-LA01", "type": "Address", "label": "456 Oak Ave, Los Angeles",
+      "properties": {
+        "id": "ADDR-LA01", "street": "456 Oak Avenue", "city": "Los Angeles",
+        "state": "CA", "zip": "90001", "country": "US"
+      }
+    },
+    {
+      "id": "ADDR-NY01", "type": "Address", "label": "789 Park Blvd, New York",
+      "properties": {
+        "id": "ADDR-NY01", "street": "789 Park Boulevard", "city": "New York",
+        "state": "NY", "zip": "10001", "country": "US"
+      }
+    },
+    {
+      "id": "W-C02XYZ", "type": "Warranty", "label": "AppleCare+ (3yr)",
+      "properties": {
+        "warranty_id": "W-C02XYZ", "serial": "C02XYZ123",
+        "type": "AppleCare+", "duration_years": 3,
+        "start_date": "2026-05-17", "end_date": "2029-05-17",
+        "coverage": "accidental damage, battery, hardware"
+      }
+    },
+    {
+      "id": "W-C02ABC", "type": "Warranty", "label": "Standard Warranty (1yr)",
+      "properties": {
+        "warranty_id": "W-C02ABC", "serial": "C02ABC456",
+        "type": "Standard", "duration_years": 1,
+        "start_date": "2026-05-10", "end_date": "2027-05-10",
+        "coverage": "hardware defects only"
+      }
+    },
+    {
+      "id": "R-5001", "type": "Return", "label": "Return #R-5001",
+      "properties": {
+        "return_id": "R-5001", "date": "2026-04-25",
+        "reason": "Performance not as expected",
+        "refund_usd": 1299.00, "status": "COMPLETED",
+        "within_30_days": true
+      }
+    },
+    {
+      "id": "T-7001", "type": "SupportTicket", "label": "Ticket #T-7001",
+      "properties": {
+        "ticket_id": "T-7001", "created": "2026-05-22",
+        "category": "Battery", "priority": "Medium",
+        "status": "OPEN",
+        "description": "Battery draining faster than expected after software update"
+      }
+    },
+    {
+      "id": "T-7002", "type": "SupportTicket", "label": "Ticket #T-7002",
+      "properties": {
+        "ticket_id": "T-7002", "created": "2026-05-15",
+        "category": "Upgrade Query", "priority": "Low",
+        "status": "RESOLVED",
+        "description": "Asked about upgrading RAM after purchase — not possible"
+      }
+    },
+    {
+      "id": "CAT-LAPTOP", "type": "Category", "label": "Laptops",
+      "properties": {"category_id": "CAT-LAPTOP", "level": 3, "parent": "CAT-COMPUTERS"}
+    },
+    {
+      "id": "CAT-MACBOOK", "type": "Category", "label": "MacBook",
+      "properties": {"category_id": "CAT-MACBOOK", "level": 4, "parent": "CAT-LAPTOP"}
+    }
+  ],
+  "edges": [
+    {"source": "C-12345", "target": "O-99887", "relation": "PLACED",       "label": "placed"},
+    {"source": "C-11111", "target": "O-99001", "relation": "PLACED",       "label": "placed"},
+    {"source": "C-22222", "target": "O-88500", "relation": "PLACED",       "label": "placed"},
+    {"source": "O-99887", "target": "P-MBA13M5","relation": "CONTAINS",    "label": "contains"},
+    {"source": "O-99001", "target": "P-MBA15M4","relation": "CONTAINS",    "label": "contains"},
+    {"source": "O-88500", "target": "P-MBA13M5","relation": "CONTAINS",    "label": "contains"},
+    {"source": "O-99887", "target": "ADDR-SF01","relation": "SHIPS_TO",    "label": "ships to"},
+    {"source": "O-99001", "target": "ADDR-LA01","relation": "SHIPS_TO",    "label": "ships to"},
+    {"source": "O-88500", "target": "ADDR-NY01","relation": "SHIPS_TO",    "label": "ships to"},
+    {"source": "C-12345", "target": "ADDR-SF01","relation": "LIVES_AT",    "label": "lives at"},
+    {"source": "C-11111", "target": "ADDR-LA01","relation": "LIVES_AT",    "label": "lives at"},
+    {"source": "C-22222", "target": "ADDR-NY01","relation": "LIVES_AT",    "label": "lives at"},
+    {"source": "P-MBA13M5","target": "W-C02XYZ","relation": "COVERED_BY",  "label": "covered by"},
+    {"source": "P-MBA15M4","target": "W-C02ABC","relation": "COVERED_BY",  "label": "covered by"},
+    {"source": "W-C02XYZ", "target": "C-12345", "relation": "OWNED_BY",    "label": "owned by"},
+    {"source": "W-C02ABC", "target": "C-11111", "relation": "OWNED_BY",    "label": "owned by"},
+    {"source": "O-88500",  "target": "R-5001",  "relation": "HAS_RETURN",  "label": "has return"},
+    {"source": "C-12345",  "target": "T-7001",  "relation": "SUBMITTED",   "label": "submitted"},
+    {"source": "C-11111",  "target": "T-7002",  "relation": "SUBMITTED",   "label": "submitted"},
+    {"source": "P-MBA13M5","target": "CAT-MACBOOK","relation": "IN_CATEGORY","label": "in category"},
+    {"source": "P-MBA15M4","target": "CAT-MACBOOK","relation": "IN_CATEGORY","label": "in category"},
+    {"source": "CAT-MACBOOK","target": "CAT-LAPTOP","relation": "CHILD_OF", "label": "child of"}
+  ]
+}
