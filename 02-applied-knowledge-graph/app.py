@@ -31,7 +31,7 @@ PAGES = {
     "🤖  Module 7: End-to-End Agent Demo": "m07",
 }
 
-_COMING_SOON = {"m06", "m07"}
+_COMING_SOON = {"m07"}
 
 
 def render_home():
@@ -163,6 +163,9 @@ def main():
         render()
     elif page == "m05":
         from modules.m05_tool_routing_policy import render
+        render()
+    elif page == "m06":
+        from modules.m06_decision_traceability import render
         render()
     elif page in _COMING_SOON:
         render_coming_soon(page)
