@@ -31,7 +31,7 @@ PAGES = {
     "🤖  Module 7: End-to-End Agent Demo": "m07",
 }
 
-_COMING_SOON = {"m07"}
+_COMING_SOON: set[str] = set()  # all modules complete
 
 
 def render_home():
@@ -166,6 +166,9 @@ def main():
         render()
     elif page == "m06":
         from modules.m06_decision_traceability import render
+        render()
+    elif page == "m07":
+        from modules.m07_agent_demo import render
         render()
     elif page in _COMING_SOON:
         render_coming_soon(page)
