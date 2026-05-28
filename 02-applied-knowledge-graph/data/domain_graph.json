@@ -1,0 +1,190 @@
+{
+  "_comment": "Domain graph for 02-applied-knowledge-graph. Same MacBook e-commerce domain as 01-semantic-stack, extended with KBArticle and WebActivity node types. These are domain entities — facts that exist in the world, independent of any agent run.",
+
+  "nodes": [
+
+    {"id": "C-12345", "type": "Customer", "label": "Sanjeev Mohan",
+      "properties": {"name": "Sanjeev Mohan", "email": "sanjeev@example.com",
+        "member_since": "2019-03-14", "tier": "Gold",
+        "last_purchase_date": "2026-05-17", "total_lifetime_value": 8750.00}},
+
+    {"id": "C-11111", "type": "Customer", "label": "Alice Chen",
+      "properties": {"name": "Alice Chen", "email": "alice@example.com",
+        "member_since": "2021-06-20", "tier": "Silver",
+        "last_purchase_date": "2026-05-10", "total_lifetime_value": 3200.00}},
+
+    {"id": "C-22222", "type": "Customer", "label": "Bob Smith",
+      "properties": {"name": "Bob Smith", "email": "bob@example.com",
+        "member_since": "2023-01-05", "tier": "Standard",
+        "last_purchase_date": "2026-04-02", "total_lifetime_value": 1299.00}},
+
+    {"id": "P-MBA13M5", "type": "Product", "label": "MacBook Air 13\" M5",
+      "properties": {"sku": "MBA-13-M5-256-16", "chip": "Apple M5",
+        "memory_gb": 16, "storage_gb": 256, "price_usd": 1299.00,
+        "battery_hours": 18, "os": "macOS Sequoia", "release_date": "2025-03-01"}},
+
+    {"id": "P-MBA15M4", "type": "Product", "label": "MacBook Air 15\" M4",
+      "properties": {"sku": "MBA-15-M4-512-24", "chip": "Apple M4",
+        "memory_gb": 24, "storage_gb": 512, "price_usd": 1699.00,
+        "battery_hours": 15, "os": "macOS Sequoia", "release_date": "2024-11-15"}},
+
+    {"id": "P-MBP14M4", "type": "Product", "label": "MacBook Pro 14\" M4 Pro",
+      "properties": {"sku": "MBP-14-M4P-1TB-36", "chip": "Apple M4 Pro",
+        "memory_gb": 36, "storage_gb": 1024, "price_usd": 2499.00,
+        "battery_hours": 22, "os": "macOS Sequoia", "release_date": "2024-11-08"}},
+
+    {"id": "O-99887", "type": "Order", "label": "Order #99887",
+      "properties": {"date": "2026-05-17", "status": "DELIVERED",
+        "total_usd": 1299.00, "payment_method": "Apple Card", "channel": "apple.com",
+        "return_window_days": 14, "return_eligible_until": "2026-05-31"}},
+
+    {"id": "O-99001", "type": "Order", "label": "Order #99001",
+      "properties": {"date": "2026-05-10", "status": "DELIVERED",
+        "total_usd": 1699.00, "payment_method": "Visa", "channel": "store",
+        "return_window_days": 14, "return_eligible_until": "2026-05-24"}},
+
+    {"id": "O-88500", "type": "Order", "label": "Order #88500",
+      "properties": {"date": "2026-04-02", "status": "RETURNED",
+        "total_usd": 1299.00, "payment_method": "Mastercard", "channel": "apple.com",
+        "return_window_days": 14, "return_eligible_until": "2026-04-16"}},
+
+    {"id": "ADDR-SF01", "type": "Address", "label": "123 Main St, San Francisco",
+      "properties": {"street": "123 Main Street", "city": "San Francisco",
+        "state": "CA", "zip": "94105", "country": "US"}},
+
+    {"id": "ADDR-LA01", "type": "Address", "label": "456 Oak Ave, Los Angeles",
+      "properties": {"street": "456 Oak Avenue", "city": "Los Angeles",
+        "state": "CA", "zip": "90001", "country": "US"}},
+
+    {"id": "ADDR-NY01", "type": "Address", "label": "789 Park Blvd, New York",
+      "properties": {"street": "789 Park Boulevard", "city": "New York",
+        "state": "NY", "zip": "10001", "country": "US"}},
+
+    {"id": "W-C02XYZ", "type": "Warranty", "label": "AppleCare+ (3yr)",
+      "properties": {"serial": "C02XYZ123", "type": "AppleCare+",
+        "duration_years": 3, "start_date": "2026-05-17", "end_date": "2029-05-17",
+        "coverage": "accidental damage, battery, hardware", "active": true}},
+
+    {"id": "W-C02ABC", "type": "Warranty", "label": "Standard Warranty (1yr)",
+      "properties": {"serial": "C02ABC456", "type": "Standard",
+        "duration_years": 1, "start_date": "2026-05-10", "end_date": "2027-05-10",
+        "coverage": "hardware defects only", "active": true}},
+
+    {"id": "R-5001", "type": "Return", "label": "Return #R-5001",
+      "properties": {"date": "2026-04-25", "reason": "Performance not as expected",
+        "refund_usd": 1299.00, "status": "COMPLETED", "within_30_days": true}},
+
+    {"id": "T-7001", "type": "SupportTicket", "label": "Ticket #T-7001",
+      "properties": {"created": "2026-05-22", "category": "Battery",
+        "priority": "Medium", "status": "OPEN",
+        "description": "Battery draining faster than expected after software update",
+        "channel": "chat", "sla_hours": 24}},
+
+    {"id": "T-7002", "type": "SupportTicket", "label": "Ticket #T-7002",
+      "properties": {"created": "2026-05-15", "category": "Upgrade Query",
+        "priority": "Low", "status": "RESOLVED",
+        "description": "Asked about upgrading RAM after purchase — not possible",
+        "channel": "email", "sla_hours": 48}},
+
+    {"id": "CAT-LAPTOP",  "type": "Category", "label": "Laptops",
+      "properties": {"level": 3, "parent": "CAT-COMPUTERS"}},
+
+    {"id": "CAT-MACBOOK", "type": "Category", "label": "MacBook",
+      "properties": {"level": 4, "parent": "CAT-LAPTOP"}},
+
+    {"id": "KB-2026-0412", "type": "KBArticle", "label": "KB: macOS 15.3.1 Battery Drain",
+      "properties": {
+        "article_id": "KB-2026-0412",
+        "title": "macOS 15.3.1 causes increased battery drain on M5 MacBook Air",
+        "published": "2026-04-12",
+        "updated": "2026-05-20",
+        "severity": "Medium",
+        "affected_products": ["MBA-13-M5-256-16"],
+        "affected_os": "macOS 15.3.1",
+        "fix_available": true,
+        "fix_version": "macOS 15.3.2",
+        "fix_released": "2026-05-20",
+        "summary": "macOS 15.3.1 update introduced a power management regression affecting M5 chip models. Battery life reduced from ~18h to ~4-6h. Fix shipped in 15.3.2.",
+        "tags": ["battery", "macOS", "M5", "software-bug"]
+      }
+    },
+
+    {"id": "KB-2025-1103", "type": "KBArticle", "label": "KB: MacBook RAM Upgrade Policy",
+      "properties": {
+        "article_id": "KB-2025-1103",
+        "title": "Apple Silicon MacBook — RAM and Storage are not user-upgradeable",
+        "published": "2025-11-03",
+        "updated": "2025-11-03",
+        "severity": "Info",
+        "affected_products": ["MBA-13-M5-256-16", "MBA-15-M4-512-24", "MBP-14-M4P-1TB-36"],
+        "fix_available": false,
+        "summary": "All Apple Silicon MacBook models use unified memory architecture. RAM and storage are soldered to the logic board and cannot be upgraded after purchase.",
+        "tags": ["hardware", "upgrade", "RAM", "policy"]
+      }
+    },
+
+    {"id": "WEB-S001", "type": "WebActivity", "label": "Search: MacBook battery drain fix",
+      "properties": {
+        "customer_id": "C-12345",
+        "type": "search",
+        "query": "MacBook Air M5 battery draining fast fix",
+        "timestamp": "2026-05-21T14:32:00",
+        "source": "Google",
+        "session_id": "WEB-S001"
+      }
+    },
+
+    {"id": "WEB-S002", "type": "WebActivity", "label": "Visit: Apple Support battery page",
+      "properties": {
+        "customer_id": "C-12345",
+        "type": "page_visit",
+        "url": "support.apple.com/en-us/battery-service",
+        "timestamp": "2026-05-21T14:35:00",
+        "duration_seconds": 142,
+        "session_id": "WEB-S001"
+      }
+    }
+  ],
+
+  "edges": [
+    {"source": "C-12345",   "target": "O-99887",    "relation": "PLACED",       "label": "placed"},
+    {"source": "C-11111",   "target": "O-99001",    "relation": "PLACED",       "label": "placed"},
+    {"source": "C-22222",   "target": "O-88500",    "relation": "PLACED",       "label": "placed"},
+
+    {"source": "O-99887",   "target": "P-MBA13M5",  "relation": "CONTAINS",     "label": "contains"},
+    {"source": "O-99001",   "target": "P-MBA15M4",  "relation": "CONTAINS",     "label": "contains"},
+    {"source": "O-88500",   "target": "P-MBA13M5",  "relation": "CONTAINS",     "label": "contains"},
+
+    {"source": "O-99887",   "target": "ADDR-SF01",  "relation": "SHIPS_TO",     "label": "ships to"},
+    {"source": "O-99001",   "target": "ADDR-LA01",  "relation": "SHIPS_TO",     "label": "ships to"},
+    {"source": "O-88500",   "target": "ADDR-NY01",  "relation": "SHIPS_TO",     "label": "ships to"},
+
+    {"source": "C-12345",   "target": "ADDR-SF01",  "relation": "LIVES_AT",     "label": "lives at"},
+    {"source": "C-11111",   "target": "ADDR-LA01",  "relation": "LIVES_AT",     "label": "lives at"},
+    {"source": "C-22222",   "target": "ADDR-NY01",  "relation": "LIVES_AT",     "label": "lives at"},
+
+    {"source": "P-MBA13M5", "target": "W-C02XYZ",   "relation": "COVERED_BY",   "label": "covered by"},
+    {"source": "P-MBA15M4", "target": "W-C02ABC",   "relation": "COVERED_BY",   "label": "covered by"},
+
+    {"source": "W-C02XYZ",  "target": "C-12345",    "relation": "OWNED_BY",     "label": "owned by"},
+    {"source": "W-C02ABC",  "target": "C-11111",    "relation": "OWNED_BY",     "label": "owned by"},
+
+    {"source": "O-88500",   "target": "R-5001",     "relation": "HAS_RETURN",   "label": "has return"},
+
+    {"source": "C-12345",   "target": "T-7001",     "relation": "SUBMITTED",    "label": "submitted"},
+    {"source": "C-11111",   "target": "T-7002",     "relation": "SUBMITTED",    "label": "submitted"},
+
+    {"source": "P-MBA13M5", "target": "CAT-MACBOOK","relation": "IN_CATEGORY",  "label": "in category"},
+    {"source": "P-MBA15M4", "target": "CAT-MACBOOK","relation": "IN_CATEGORY",  "label": "in category"},
+    {"source": "CAT-MACBOOK","target": "CAT-LAPTOP", "relation": "CHILD_OF",    "label": "child of"},
+
+    {"source": "KB-2026-0412","target": "P-MBA13M5","relation": "AFFECTS",      "label": "affects"},
+    {"source": "KB-2025-1103","target": "P-MBA13M5","relation": "DOCUMENTS",    "label": "documents"},
+    {"source": "KB-2025-1103","target": "P-MBA15M4","relation": "DOCUMENTS",    "label": "documents"},
+    {"source": "KB-2025-1103","target": "P-MBP14M4","relation": "DOCUMENTS",    "label": "documents"},
+
+    {"source": "C-12345",   "target": "WEB-S001",   "relation": "PERFORMED",    "label": "performed"},
+    {"source": "C-12345",   "target": "WEB-S002",   "relation": "PERFORMED",    "label": "performed"},
+    {"source": "WEB-S001",  "target": "KB-2026-0412","relation": "RELATES_TO",  "label": "relates to"}
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "_comment": "Operational graph — the layer that turns a descriptive KG into an Applied KG. These nodes model what the AI agent DID, DECIDED, and WHY during a specific support scenario. They connect back to the domain graph (domain_graph.json) via explicit edges.",
+
+  "_scenario": "Agent handles Sanjeev Mohan's battery complaint (Ticket T-7001). The agent runs 3 tools, gathers 4 evidence nodes, applies 2 policies, makes 2 decisions, and stores 3 memory slots.",
+
+  "nodes": [
+
+    {
+      "id": "AT-001",
+      "type": "AgentTask",
+      "label": "Task: Resolve T-7001",
+      "properties": {
+        "task_id": "AT-001",
+        "name": "Resolve battery complaint — Sanjeev Mohan",
+        "status": "RESOLVED",
+        "started": "2026-05-22T10:15:00",
+        "completed": "2026-05-22T10:16:45",
+        "duration_seconds": 105,
+        "tools_called": ["CustomerLookup", "KBSearch", "WarrantyCheck"],
+        "model": "gpt-4o-mini",
+        "trigger": "incoming_chat",
+        "_teaching_note": "State Management (Function 1): task status is queryable from the graph, not buried in a prompt or lost after the session."
+      }
+    },
+
+    {
+      "id": "EV-001",
+      "type": "Evidence",
+      "label": "Evidence: KB-2026-0412 match",
+      "properties": {
+        "evidence_id": "EV-001",
+        "source_type": "KBArticle",
+        "source_id": "KB-2026-0412",
+        "tool_used": "KBSearch",
+        "retrieved_at": "2026-05-22T10:15:18",
+        "confidence": 0.95,
+        "relevance_reason": "Article describes exact symptom: M5 MacBook Air, battery drain after macOS update. Confidence 0.95 — high match on product SKU + symptom keywords.",
+        "_teaching_note": "Evidence Grounding (Function 3): every decision traces back to a source. Confidence score is explicit."
+      }
+    },
+
+    {
+      "id": "EV-002",
+      "type": "Evidence",
+      "label": "Evidence: Active AppleCare+ warranty",
+      "properties": {
+        "evidence_id": "EV-002",
+        "source_type": "Warranty",
+        "source_id": "W-C02XYZ",
+        "tool_used": "WarrantyCheck",
+        "retrieved_at": "2026-05-22T10:15:42",
+        "confidence": 1.0,
+        "relevance_reason": "Customer has active AppleCare+ until 2029-05-17. Confidence 1.0 — data is authoritative from warranty registry.",
+        "_teaching_note": "Evidence Grounding: structured data sources get confidence 1.0 (authoritative). KB matches get 0.95 (high but inferred)."
+      }
+    },
+
+    {
+      "id": "EV-003",
+      "type": "Evidence",
+      "label": "Evidence: Ticket details — Battery category",
+      "properties": {
+        "evidence_id": "EV-003",
+        "source_type": "SupportTicket",
+        "source_id": "T-7001",
+        "tool_used": "CustomerLookup",
+        "retrieved_at": "2026-05-22T10:15:08",
+        "confidence": 1.0,
+        "relevance_reason": "Ticket category=Battery. Directly confirms the issue type and triggers PR-001 policy routing.",
+        "_teaching_note": "Tool Routing (Function 4): this evidence node is what triggered the KBSearch policy — category=Battery matched PR-001."
+      }
+    },
+
+    {
+      "id": "EV-004",
+      "type": "Evidence",
+      "label": "Evidence: Customer web searches (pre-contact)",
+      "properties": {
+        "evidence_id": "EV-004",
+        "source_type": "WebActivity",
+        "source_id": "WEB-S001",
+        "tool_used": "CustomerLookup",
+        "retrieved_at": "2026-05-22T10:15:10",
+        "confidence": 0.80,
+        "relevance_reason": "Customer searched 'MacBook Air M5 battery draining fast fix' 1 day before contact. Confirms self-service attempt failed. Confidence 0.80 — behavioral signal, not authoritative record.",
+        "_teaching_note": "Evidence Grounding: behavioral signals get lower confidence than structured records. The graph preserves this distinction."
+      }
+    },
+
+    {
+      "id": "DEC-001",
+      "type": "Decision",
+      "label": "Decision: Recommend SW update to 15.3.2",
+      "properties": {
+        "decision_id": "DEC-001",
+        "action": "recommend_software_update",
+        "value": "Update macOS from 15.3.1 to 15.3.2",
+        "confidence": 0.95,
+        "made_at": "2026-05-22T10:16:20",
+        "reasoning": "KB-2026-0412 confirms macOS 15.3.1 causes battery drain on M5 MacBook Air. Fix shipped in 15.3.2 (released 2026-05-20). Symptom match is high-confidence. Primary recommendation.",
+        "_teaching_note": "Decision Traceability (Function 6): confidence flows from the evidence. EV-001 is 0.95 → DEC-001 is 0.95. If EV-001 were removed, this decision loses its grounding."
+      }
+    },
+
+    {
+      "id": "DEC-002",
+      "type": "Decision",
+      "label": "Decision: Inform about AppleCare+ coverage",
+      "properties": {
+        "decision_id": "DEC-002",
+        "action": "mention_warranty_coverage",
+        "value": "Inform customer AppleCare+ covers battery service if update does not resolve issue",
+        "confidence": 1.0,
+        "made_at": "2026-05-22T10:16:25",
+        "reasoning": "Customer has active AppleCare+ (W-C02XYZ, expires 2029). Policy PR-002 requires warranty mention for Gold tier customers. Zero uncertainty.",
+        "_teaching_note": "Operational Policy (Function 5): DEC-002 was not an inference — it was required by PR-002. Policy-driven decisions are distinguishable from evidence-driven ones."
+      }
+    },
+
+    {
+      "id": "DEC-003",
+      "type": "Decision",
+      "label": "Decision: Mention return window",
+      "properties": {
+        "decision_id": "DEC-003",
+        "action": "mention_return_window",
+        "value": "Order #99887 is within 14-day return window until 2026-05-31",
+        "confidence": 1.0,
+        "made_at": "2026-05-22T10:16:30",
+        "reasoning": "Order date 2026-05-17 + 14 days = eligible until 2026-05-31. Today is 2026-05-22. Window is open. PR-002 (Gold tier proactive service) requires surfacing this.",
+        "_teaching_note": "Policy + Traceability: the return window calculation is traceable — date arithmetic on O-99887.return_eligible_until, triggered by PR-002."
+      }
+    },
+
+    {
+      "id": "PR-001",
+      "type": "PolicyRule",
+      "label": "Policy: Battery → KB-first routing",
+      "properties": {
+        "rule_id": "PR-001",
+        "name": "Battery Issue KB-First Routing",
+        "condition": "ticket.category == 'Battery' AND product.type == 'MacBook'",
+        "action": "call KBSearch BEFORE WarrantyCheck",
+        "tool_sequence": ["CustomerLookup", "KBSearch", "WarrantyCheck"],
+        "priority": 1,
+        "rationale": "Battery issues on Apple Silicon MacBooks frequently have software root causes (known OS bugs). Checking KB first avoids unnecessary hardware escalation and reduces resolution time.",
+        "version": "2.1",
+        "effective_date": "2026-01-15",
+        "_teaching_note": "Tool Routing (Function 4): the sequence CustomerLookup → KBSearch → WarrantyCheck was not hardcoded. It was selected from the graph based on ticket.category=Battery."
+      }
+    },
+
+    {
+      "id": "PR-002",
+      "type": "PolicyRule",
+      "label": "Policy: Gold tier — proactive service",
+      "properties": {
+        "rule_id": "PR-002",
+        "name": "Gold Tier Proactive Service",
+        "condition": "customer.tier == 'Gold'",
+        "action": "always surface warranty status AND return eligibility in response",
+        "priority": 2,
+        "rationale": "Gold tier customers have higher LTV and churn sensitivity. Proactive disclosure of warranty/return options increases satisfaction and reduces follow-up contacts.",
+        "version": "1.4",
+        "effective_date": "2025-09-01",
+        "_teaching_note": "Operational Policy (Function 5): this rule is a graph node — it can be updated, versioned, and audited without redeploying the agent."
+      }
+    },
+
+    {
+      "id": "PR-003",
+      "type": "PolicyRule",
+      "label": "Policy: Low confidence → escalate",
+      "properties": {
+        "rule_id": "PR-003",
+        "name": "Low Confidence Escalation",
+        "condition": "max(decision.confidence) < 0.70",
+        "action": "route_to_human_agent",
+        "priority": 0,
+        "rationale": "If no high-confidence evidence can be found, the agent must not guess. Escalation to a human prevents confident-sounding wrong answers.",
+        "version": "3.0",
+        "effective_date": "2025-06-01",
+        "_teaching_note": "Operational Policy: PR-003 was NOT triggered in this run (DEC-001 confidence=0.95 > 0.70). But its presence in the graph makes the agent's behaviour auditable — we can prove escalation was not warranted."
+      }
+    },
+
+    {
+      "id": "MEM-001",
+      "type": "MemorySlot",
+      "label": "Memory: Sanjeev is Gold — prioritise proactive",
+      "properties": {
+        "memory_id": "MEM-001",
+        "content": "Sanjeev Mohan (C-12345) is a Gold tier customer since 2019. LTV $8,750. Proactive service policy applies.",
+        "source": "customer_profile",
+        "relevance_score": 0.90,
+        "created": "2026-05-22T10:15:05",
+        "expires": null,
+        "_teaching_note": "Memory Structure (Function 2): this is not a flat chat summary. It is a typed node connected to C-12345, queryable and reusable across sessions."
+      }
+    },
+
+    {
+      "id": "MEM-002",
+      "type": "MemorySlot",
+      "label": "Memory: Recent purchase — within return window",
+      "properties": {
+        "memory_id": "MEM-002",
+        "content": "Sanjeev purchased MBA 13\" M5 on 2026-05-17 (Order #99887). Return window open until 2026-05-31.",
+        "source": "order_history",
+        "relevance_score": 0.85,
+        "created": "2026-05-22T10:15:12",
+        "expires": "2026-05-31",
+        "_teaching_note": "Memory Structure: this memory has an expiry date (return window closes). In a flat summary, this critical constraint would be invisible."
+      }
+    },
+
+    {
+      "id": "MEM-003",
+      "type": "MemorySlot",
+      "label": "Memory: T-7001 resolved via SW update",
+      "properties": {
+        "memory_id": "MEM-003",
+        "content": "Ticket T-7001 (Battery, 2026-05-22) resolved by recommending macOS 15.3.2 update. Issue was KB-2026-0412. If customer contacts again about same issue, check if update was applied first.",
+        "source": "interaction_outcome",
+        "relevance_score": 0.95,
+        "created": "2026-05-22T10:16:50",
+        "expires": null,
+        "_teaching_note": "Memory Structure: stored AFTER the run. Future agent sessions for Sanjeev will find this node — avoiding asking him to repeat the same troubleshooting."
+      }
+    }
+  ],
+
+  "edges": [
+
+    {"source": "AT-001", "target": "T-7001",      "relation": "TRIGGERED_BY",   "label": "triggered by",   "_layer": "operational→domain"},
+    {"source": "AT-001", "target": "C-12345",     "relation": "FOR_CUSTOMER",   "label": "for customer",   "_layer": "operational→domain"},
+
+    {"source": "AT-001", "target": "PR-001",      "relation": "APPLIED_POLICY", "label": "applied policy", "_layer": "operational"},
+    {"source": "AT-001", "target": "PR-002",      "relation": "APPLIED_POLICY", "label": "applied policy", "_layer": "operational"},
+
+    {"source": "AT-001", "target": "EV-001",      "relation": "GATHERED",       "label": "gathered",       "_layer": "operational"},
+    {"source": "AT-001", "target": "EV-002",      "relation": "GATHERED",       "label": "gathered",       "_layer": "operational"},
+    {"source": "AT-001", "target": "EV-003",      "relation": "GATHERED",       "label": "gathered",       "_layer": "operational"},
+    {"source": "AT-001", "target": "EV-004",      "relation": "GATHERED",       "label": "gathered",       "_layer": "operational"},
+
+    {"source": "AT-001", "target": "DEC-001",     "relation": "MADE",           "label": "made",           "_layer": "operational"},
+    {"source": "AT-001", "target": "DEC-002",     "relation": "MADE",           "label": "made",           "_layer": "operational"},
+    {"source": "AT-001", "target": "DEC-003",     "relation": "MADE",           "label": "made",           "_layer": "operational"},
+
+    {"source": "AT-001", "target": "MEM-001",     "relation": "USED_MEMORY",    "label": "used memory",    "_layer": "operational"},
+    {"source": "AT-001", "target": "MEM-002",     "relation": "USED_MEMORY",    "label": "used memory",    "_layer": "operational"},
+    {"source": "AT-001", "target": "MEM-003",     "relation": "STORED_MEMORY",  "label": "stored memory",  "_layer": "operational"},
+
+    {"source": "DEC-001", "target": "EV-001",    "relation": "GROUNDED_BY",    "label": "grounded by",    "_layer": "operational"},
+    {"source": "DEC-001", "target": "EV-003",    "relation": "GROUNDED_BY",    "label": "grounded by",    "_layer": "operational"},
+    {"source": "DEC-001", "target": "EV-004",    "relation": "GROUNDED_BY",    "label": "grounded by",    "_layer": "operational"},
+
+    {"source": "DEC-002", "target": "EV-002",    "relation": "GROUNDED_BY",    "label": "grounded by",    "_layer": "operational"},
+    {"source": "DEC-002", "target": "PR-002",    "relation": "REQUIRED_BY",    "label": "required by",    "_layer": "operational"},
+
+    {"source": "DEC-003", "target": "EV-002",    "relation": "GROUNDED_BY",    "label": "grounded by",    "_layer": "operational"},
+    {"source": "DEC-003", "target": "PR-002",    "relation": "REQUIRED_BY",    "label": "required by",    "_layer": "operational"},
+
+    {"source": "EV-001",  "target": "KB-2026-0412","relation": "CITES",         "label": "cites",          "_layer": "operational→domain"},
+    {"source": "EV-002",  "target": "W-C02XYZ",    "relation": "CITES",         "label": "cites",          "_layer": "operational→domain"},
+    {"source": "EV-003",  "target": "T-7001",      "relation": "CITES",         "label": "cites",          "_layer": "operational→domain"},
+    {"source": "EV-004",  "target": "WEB-S001",    "relation": "CITES",         "label": "cites",          "_layer": "operational→domain"},
+
+    {"source": "PR-001",  "target": "T-7001",      "relation": "MATCHED_ON",    "label": "matched on",     "_layer": "operational→domain"},
+    {"source": "PR-002",  "target": "C-12345",     "relation": "MATCHED_ON",    "label": "matched on",     "_layer": "operational→domain"},
+
+    {"source": "MEM-001", "target": "C-12345",    "relation": "ABOUT",          "label": "about",          "_layer": "operational→domain"},
+    {"source": "MEM-002", "target": "C-12345",    "relation": "ABOUT",          "label": "about",          "_layer": "operational→domain"},
+    {"source": "MEM-002", "target": "O-99887",    "relation": "ABOUT",          "label": "about",          "_layer": "operational→domain"},
+    {"source": "MEM-003", "target": "T-7001",     "relation": "ABOUT",          "label": "about",          "_layer": "operational→domain"},
+    {"source": "MEM-003", "target": "C-12345",    "relation": "ABOUT",          "label": "about",          "_layer": "operational→domain"}
+  ]
+}

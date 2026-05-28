@@ -1,0 +1,133 @@
+{
+  "_comment": "Tool routing policies as structured data. These drive Module 5 (Tool Routing & Policy). Each rule has a human-readable rationale, a condition, and an ordered tool sequence. In production these would be stored as graph nodes (PolicyRule) — here they are also a standalone file for easy module loading.",
+
+  "version": "2.1",
+  "effective_date": "2026-01-15",
+  "owner": "AI Support Operations",
+
+  "rules": [
+    {
+      "id": "PR-001",
+      "name": "Battery Issue — KB-First Routing",
+      "priority": 1,
+      "condition": {
+        "field": "ticket.category",
+        "operator": "equals",
+        "value": "Battery",
+        "AND": {
+          "field": "product.type",
+          "operator": "equals",
+          "value": "MacBook"
+        }
+      },
+      "tool_sequence": ["CustomerLookup", "KBSearch", "WarrantyCheck"],
+      "rationale": "Battery issues on Apple Silicon MacBooks frequently have software root causes — known OS bugs. Checking KB first avoids unnecessary hardware escalation and resolves ~80% of cases with a software fix.",
+      "expected_resolution_time_seconds": 120,
+      "escalate_if_unresolved": "PR-003"
+    },
+
+    {
+      "id": "PR-002",
+      "name": "Gold Tier — Proactive Service",
+      "priority": 2,
+      "condition": {
+        "field": "customer.tier",
+        "operator": "equals",
+        "value": "Gold"
+      },
+      "required_actions": [
+        "surface_warranty_status",
+        "surface_return_eligibility"
+      ],
+      "tool_sequence_addition": ["WarrantyCheck"],
+      "rationale": "Gold tier customers have higher LTV and churn sensitivity. Proactive disclosure of warranty/return options increases CSAT and reduces follow-up contacts by ~35%.",
+      "overrides": []
+    },
+
+    {
+      "id": "PR-003",
+      "name": "Low Confidence — Human Escalation",
+      "priority": 0,
+      "condition": {
+        "field": "max_decision_confidence",
+        "operator": "less_than",
+        "value": 0.70
+      },
+      "tool_sequence": [],
+      "action": "route_to_human_agent",
+      "rationale": "If no high-confidence evidence can be found, the agent must not guess. A confident wrong answer is worse than an honest handoff. Escalation prevents hallucinated solutions that damage customer trust.",
+      "sla_minutes": 15
+    },
+
+    {
+      "id": "PR-004",
+      "name": "Hardware Damage — Warranty-First Routing",
+      "priority": 1,
+      "condition": {
+        "field": "ticket.category",
+        "operator": "equals",
+        "value": "Hardware Damage"
+      },
+      "tool_sequence": ["CustomerLookup", "WarrantyCheck", "RepairQuote"],
+      "rationale": "Physical damage claims require warranty status before any repair quote can be given. Warranty coverage determines cost to customer — routing warranty check first avoids quoting unnecessary fees.",
+      "expected_resolution_time_seconds": 180,
+      "escalate_if_unresolved": "PR-003"
+    },
+
+    {
+      "id": "PR-005",
+      "name": "Billing Dispute — Finance Routing",
+      "priority": 1,
+      "condition": {
+        "field": "ticket.category",
+        "operator": "equals",
+        "value": "Billing"
+      },
+      "tool_sequence": ["CustomerLookup", "OrderLookup", "PaymentHistory"],
+      "action_on_match": "flag_for_finance_review",
+      "rationale": "Billing disputes carry compliance and fraud risk. Order + payment records must be retrieved together before any credit or charge-back action. Finance review required for amounts > $500.",
+      "expected_resolution_time_seconds": 240,
+      "escalate_if_unresolved": "PR-003"
+    }
+  ],
+
+  "tool_registry": {
+    "CustomerLookup": {
+      "description": "Retrieves customer profile, tier, LTV, order history, and open tickets",
+      "latency_ms": 80,
+      "data_sources": ["customer_db", "order_db", "ticket_db", "web_activity_log"],
+      "access_roles": ["support_agent", "ai_agent"]
+    },
+    "KBSearch": {
+      "description": "Semantic search over knowledge base articles, matched on product + symptom keywords",
+      "latency_ms": 240,
+      "data_sources": ["knowledge_base"],
+      "access_roles": ["support_agent", "ai_agent"]
+    },
+    "WarrantyCheck": {
+      "description": "Looks up active warranties and coverage details by customer ID or serial number",
+      "latency_ms": 60,
+      "data_sources": ["warranty_registry"],
+      "access_roles": ["support_agent", "ai_agent"]
+    },
+    "RepairQuote": {
+      "description": "Generates out-of-warranty repair cost estimates based on damage type and product",
+      "latency_ms": 300,
+      "data_sources": ["repair_price_table", "warranty_registry"],
+      "access_roles": ["support_agent", "ai_agent"]
+    },
+    "OrderLookup": {
+      "description": "Retrieves order details, status, and return eligibility",
+      "latency_ms": 70,
+      "data_sources": ["order_db"],
+      "access_roles": ["support_agent", "ai_agent"]
+    },
+    "PaymentHistory": {
+      "description": "Retrieves payment records and transaction history. Restricted — requires finance approval for disputed amounts > $500",
+      "latency_ms": 120,
+      "data_sources": ["payment_db"],
+      "access_roles": ["finance_agent", "senior_support"],
+      "requires_approval_above_usd": 500
+    }
+  }
+}
