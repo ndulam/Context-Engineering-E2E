@@ -1,228 +1,99 @@
-# The Semantic Stack — End-to-End Teaching Tool
+# Context Engineering — End to End
 
-An interactive, multi-format guide that teaches six foundational data and AI concepts — **Metadata, Semantics, Taxonomy, Ontology, Knowledge Graphs, and Context** — using a consistent MacBook e-commerce domain throughout.
-
-Based on: [FAQ on Metadata, Semantics, Taxonomy, Ontology, Knowledge Graphs, and Context](https://sanjmo.medium.com/faq-on-metadata-semantics-taxonomy-ontology-knowledge-graphs-and-context-c4a53bfda395) by Sanjeev Mohan.
-
----
-
-## Why this exists
-
-AI agents are only as good as the data context they receive. Without a governed semantic foundation, an AI agent doesn't solve your data inconsistency problem — it **scales it**. Three teams with three definitions of "Revenue" produce one confused, confidently wrong AI agent.
-
-This tool teaches the six-layer stack that makes AI trustworthy at scale:
-
-```
-Layer 6 — Context          Runtime assembly of situational awareness for AI agents
-Layer 5 — Knowledge Graph  Populated graph of real entity instances and relationships
-Layer 4 — Ontology         Formal entity/relationship model (schema of the graph)
-Layer 3 — Taxonomy         Hierarchical parent-child classification
-Layer 2 — Semantics        Governed meaning: definitions, metrics, business rules
-Layer 1 — Metadata         Describing the data asset itself
-```
-
-Each layer builds on the one below it. Skip any layer and the system breaks in a predictable, specific way — every module shows you exactly what that failure looks like.
+A curated collection of interactive teaching tools that build from foundational data concepts
+to operational AI agent infrastructure. Each project is self-contained with a Streamlit app,
+Jupyter notebooks, and standalone Python scripts.
 
 ---
 
-## What's taught
+## Projects
 
-| Layer | Core question answered | Key demo |
-|---|---|---|
-| **Metadata** | Where is the data? Who owns it? Is it fresh? | Browse technical, operational, social, and business metadata for the `macbook_sales` table |
-| **Semantics** | What does the data *mean* to the business? | Show three teams getting three different "Revenue" figures from the same table |
-| **Taxonomy** | Where does this thing fit in the hierarchy? | Interactive treemap — drill from Electronics → Computers → Laptops → MacBook Air |
-| **Ontology** | How do entities formally relate to each other? | ER diagram + live SPARQL queries against an OWL ontology file |
-| **Knowledge Graph** | Who did what to whom, specifically? | Multi-hop queries: "find customers with open tickets and warranties expiring in 2027" |
-| **Context** | What does the AI agent need right now, assembled from all layers? | Toggle which data sources the AI can see; watch response quality change live |
+### 01 · [The Semantic Stack](./01-semantic-stack/README.md)
+> *From Metadata to Context — the 6 layers every AI system depends on*
 
-All six modules use the same domain: three customers (Sanjeev, Alice, Bob), three MacBook products, orders, warranties, returns, and support tickets.
+An interactive guide to the six foundational concepts that underpin reliable AI:
+Metadata → Semantics → Taxonomy → Ontology → Knowledge Graph → Context.
 
----
-
-## Audience
-
-Designed for a **wide technology audience** — data engineers, analytics engineers, data scientists, AI/ML engineers, platform architects, and technical product managers. Each module has a conceptual explanation, a hands-on demo, working code, and a short quiz.
+| | |
+|---|---|
+| **Based on** | [Sanjeev Mohan — FAQ on Metadata, Semantics, Taxonomy, Ontology, Knowledge Graphs, and Context](https://sanjmo.medium.com/faq-on-metadata-semantics-taxonomy-ontology-knowledge-graphs-and-context-c4a53bfda395) |
+| **Audience** | Data engineers, architects, anyone building with AI |
+| **Domain** | MacBook e-commerce (customers, orders, products, warranties, support tickets) |
+| **Run** | `streamlit run 01-semantic-stack/app.py` |
 
 ---
 
-## Project structure
+### 02 · [The Applied Knowledge Graph](./02-applied-knowledge-graph/README.md)
+> *How a Knowledge Graph becomes the runtime brain of an AI agent*
 
-```
-Context-Engineering-E2E/
-├── app.py                     Streamlit web application entry point
-├── requirements.txt           Python dependencies
-├── pyproject.toml
-├── .env.example               Template for API key configuration
-├── create_notebooks.py        Generates the Jupyter notebook series
-│
-├── data/
-│   ├── macbook_metadata.json  Rich 4-type metadata asset (technical/operational/social/business)
-│   ├── knowledge_graph.json   19 nodes, 22 edges — the full e-commerce domain graph
-│   └── ecommerce_ontology.ttl OWL/RDFS formal ontology in Turtle format
-│
-├── shared/
-│   ├── styles.py              Layer color scheme, CSS, node colors
-│   ├── stack_diagram.py       Plotly 6-layer stack and ECL flow diagrams
-│   └── graph_utils.py         NetworkX + PyVis graph builder and query helpers
-│
-├── modules/                   Streamlit page components (one per layer)
-│   ├── m01_metadata.py
-│   ├── m02_semantics.py
-│   ├── m03_taxonomy.py
-│   ├── m04_ontology.py
-│   ├── m05_knowledge_graph.py
-│   ├── m06_context.py         Uses OpenAI GPT-4o-mini for live context assembly
-│   └── m07_integrated.py      Step-through slider showing all 6 layers on one scenario
-│
-├── scripts/                   Standalone terminal scripts (no UI required)
-│   ├── 01_metadata.py
-│   ├── 02_semantics.py
-│   ├── 03_taxonomy.py
-│   ├── 04_ontology.py
-│   ├── 05_knowledge_graph.py
-│   └── 06_context.py
-│
-└── notebooks/                 Jupyter notebooks (generated by create_notebooks.py)
-    ├── 01_metadata.ipynb
-    ├── 02_semantics.ipynb
-    ├── 03_taxonomy.ipynb
-    ├── 04_ontology.ipynb
-    ├── 05_knowledge_graph.ipynb
-    └── 06_context.ipynb
-```
+A deeper look at how KGs evolve from domain description to operational infrastructure —
+modeling agent tasks, decisions, evidence, policies, and full audit trails.
 
----
-
-## Prerequisites
-
-- Python 3.13+
-- An OpenAI API key (only required for the Layer 6 live demo — all other layers work without it)
+| | |
+|---|---|
+| **Based on** | [Sergey Vasiliev — The Applied Knowledge Graph as Runtime Infrastructure for AI Agents](https://sergeyvasiliev.substack.com/p/the-applied-knowledge-graph-as-the) |
+| **Audience** | AI/ML engineers building agentic systems |
+| **Prerequisite** | Project 01 (or working knowledge of Knowledge Graphs) |
+| **Domain** | MacBook e-commerce — same domain, operational layer added |
+| **Run** | `streamlit run 02-applied-knowledge-graph/app.py` |
 
 ---
 
 ## Setup
 
-### 1. Clone / open the project
+```bash
+# Clone and create shared virtual environment
+git clone <repo-url>
+cd Context-Engineering-E2E
+
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
+
+# Install dependencies (covers both projects)
+pip install -r 01-semantic-stack/requirements.txt
+```
+
+### API Keys
+
+Both projects use OpenAI for live AI demos. Copy the example file and add your key:
 
 ```bash
-cd "Context-Engineering-E2E"
+# Project 1
+copy 01-semantic-stack\.env.example 01-semantic-stack\.env
+
+# Project 2
+copy 02-applied-knowledge-graph\.env.example 02-applied-knowledge-graph\.env
 ```
 
-### 2. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Configure your OpenAI API key (Layer 6 only)
-
-```bash
-copy .env.example .env
-```
-
-Open `.env` and replace the placeholder with your real key:
-
-```
-OPENAI_API_KEY=sk-your-actual-key-here
-```
-
-Layer 6 falls back to a realistic simulated response if no key is set — all other layers work without any key.
+Add `OPENAI_API_KEY=sk-...` to each `.env` file.
 
 ---
 
-## How to run
+## Learning Path
 
-### Option 1 — Streamlit web app (recommended for teaching / workshops)
-
-```bash
-streamlit run app.py
 ```
-
-Opens in your browser at `http://localhost:8501`. Use the sidebar to navigate between layers. Each layer has four tabs:
-
-- **Concept** — plain-language definition and key insight
-- **Interactive Demo** — hands-on exploration with live data
-- **Code** — working implementation you can copy
-- **Quiz** — 1–2 questions to check understanding
-
-The **Integrated Demo** page walks through all six layers step-by-step for a single customer support scenario, showing exactly what each layer contributes.
-
-### Option 2 — Standalone scripts (good for terminal demos or CI)
-
-Each script runs independently with no UI dependencies:
-
-```bash
-python scripts/01_metadata.py
-python scripts/02_semantics.py
-python scripts/03_taxonomy.py
-python scripts/04_ontology.py
-python scripts/05_knowledge_graph.py
-python scripts/06_context.py
-```
-
-Run them in order — each ends with a prompt to run the next one.
-
-### Option 3 — Jupyter notebooks (good for self-paced learners)
-
-First generate the notebooks (one-time):
-
-```bash
-python create_notebooks.py
-```
-
-Then open them:
-
-```bash
-jupyter lab notebooks/
-```
-
-Or open individual notebooks:
-
-```bash
-jupyter lab notebooks/01_metadata.ipynb
+Start here                                          Go deeper
+    │                                                   │
+    ▼                                                   ▼
+01-semantic-stack              ──────────►  02-applied-knowledge-graph
+"What are these 6 concepts                 "How does a KG become operational
+ and why do they matter?"                   for autonomous AI agents?"
 ```
 
 ---
 
-## The teaching scenario
+## Structure
 
-All six layers use one consistent scenario to show how each layer connects to the next:
-
-> **Sanjeev Mohan** (Gold member, account #12345) contacts customer support.
-> *"My MacBook Air M5 battery is draining really fast. I bought it 8 days ago."*
-
-| Layer | What it contributes to resolving this |
-|---|---|
-| Metadata | Locates the certified, fresh `macbook_sales` table |
-| Semantics | Confirms the order qualifies as a "Delivered Sale" (still in 14-day return window) |
-| Taxonomy | Classifies the device to pull relevant KB articles for MacBook Air |
-| Ontology | Knows to traverse: Customer → Order → Product → Warranty |
-| Knowledge Graph | Single 4-hop traversal: Sanjeev → Order #99887 → MacBook Air C02XYZ123 → AppleCare+ (valid until 2029) |
-| Context | Assembles KB article (known macOS 15.3.1 battery bug, fix in 15.3.2) + warranty + open ticket → specific, actionable response |
-
----
-
-## Key concepts at a glance
-
-**Metadata** — data about data. A MacBook's serial number, manufacture date, and warranty start date are metadata about the device. The four types: Technical (schema, types), Operational (freshness, health), Social (ownership, ratings), Business (domain, meaning).
-
-**Semantics** — governed meaning. "Active Customer" must mean exactly the same thing for Sales, Finance, and the AI agent: one completed purchase in the last 90 days. Not a description — a contract.
-
-**Taxonomy** — hierarchical classification. Electronics → Computers → Laptops → Apple → MacBook → MacBook Air → 13" M5. Creates queryable groupings without enumerating every SKU. One product sits in multiple taxonomies simultaneously (product catalog, accounting, regulatory, support).
-
-**Ontology** — formal entity model. Defines that Customer *places* Order, Order *contains* Product, Product *covered_by* Warranty — with attributes on each entity and machine-readable semantics (OWL/RDFS). The schema of the knowledge graph.
-
-**Knowledge Graph** — the ontology populated with real data. Nodes are specific instances (Sanjeev Mohan, Order #99887). Edges are real relationships. Multi-hop traversal is native — no JOIN chains.
-
-**Context** — runtime assembly across all layers. The ECL pattern: **Extract** from scattered sources (databases, PDFs, logs, emails), **Context** (LLMs infer semantics stored as ontologies), **Link** through the knowledge graph respecting security and policy. What makes AI agents specific, accurate, and trustworthy rather than generically wrong.
-
----
-
-## The core argument
-
-> *"If we do not fix the semantic problem now, AI will not solve our consistency problem — it will scale it."*
->
-> — Sanjeev Mohan
-
-Human users reconcile three different revenue numbers by asking a colleague. AI agents process thousands of requests per day and cannot reconcile inconsistency through conversation. The semantic stack is what makes the difference between an AI agent that scales your accuracy and one that scales your errors.
+```
+Context-Engineering-E2E/
+├── 01-semantic-stack/          # Project 1 — The Semantic Stack
+├── 02-applied-knowledge-graph/ # Project 2 — The Applied Knowledge Graph
+├── .venv/                      # Shared Python virtual environment
+├── .gitignore
+└── README.md                   # This file
+```
