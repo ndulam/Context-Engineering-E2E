@@ -1,0 +1,106 @@
+@prefix kg:   <http://kg-concepts.org/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ── PEOPLE ──────────────────────────────────────────────────────────────────
+
+kg:John a kg:Person ;
+    rdfs:label      "John Smith" ;
+    kg:name         "John Smith" ;
+    kg:dateOfBirth  "1975-03-15"^^xsd:date ;
+    kg:hasDiagnosis kg:JohnDiagnosis ;
+    kg:hasPolicy    kg:JohnPolicy .
+
+# Two additional patients for richer graph demos
+kg:Alice a kg:Person ;
+    rdfs:label      "Alice Johnson" ;
+    kg:name         "Alice Johnson" ;
+    kg:dateOfBirth  "1988-07-22"^^xsd:date ;
+    kg:hasDiagnosis kg:AliceDiagnosis ;
+    kg:hasPolicy    kg:AlicePolicy .
+
+kg:Bob a kg:Person ;
+    rdfs:label      "Bob Williams" ;
+    kg:name         "Bob Williams" ;
+    kg:dateOfBirth  "1962-11-05"^^xsd:date ;
+    kg:hasDiagnosis kg:BobDiagnosis ;
+    kg:hasPolicy    kg:BobPolicy .
+
+# ── HEALTHCARE PROVIDERS ────────────────────────────────────────────────────
+
+kg:DrChen a kg:HealthcareProvider ;
+    rdfs:label  "Dr. Sarah Chen" ;
+    kg:name     "Dr. Sarah Chen" ;
+    kg:specialty "Endocrinology" .
+
+kg:DrPatel a kg:HealthcareProvider ;
+    rdfs:label  "Dr. Raj Patel" ;
+    kg:name     "Dr. Raj Patel" ;
+    kg:specialty "Internal Medicine" .
+
+# ── DIAGNOSES (individual instances of condition classes) ───────────────────
+
+kg:JohnDiagnosis a kg:Type2Diabetes ;
+    rdfs:label   "John's Type 2 Diabetes diagnosis" ;
+    kg:icdCode   "E11" .
+
+kg:AliceDiagnosis a kg:Type1Diabetes ;
+    rdfs:label   "Alice's Type 1 Diabetes diagnosis" ;
+    kg:icdCode   "E10" .
+
+kg:BobDiagnosis a kg:Hypertension ;
+    rdfs:label   "Bob's Hypertension diagnosis" ;
+    kg:icdCode   "I10" .
+
+# ── MEDICATIONS ─────────────────────────────────────────────────────────────
+
+# Metformin: OralAntidiabetic → DiabetesMedication → Medication (via OWL subClassOf chain)
+kg:Metformin a kg:OralAntidiabetic ;
+    rdfs:label       "Metformin" ;
+    kg:genericName   "Metformin Hydrochloride" ;
+    kg:dosage        "500mg twice daily" ;
+    kg:formularyTier 1 ;
+    kg:treats        kg:JohnDiagnosis ;
+    kg:prescribedBy  kg:DrChen .
+
+kg:Insulin a kg:InsulinTherapy ;
+    rdfs:label       "Insulin Glargine" ;
+    kg:genericName   "Insulin Glargine" ;
+    kg:dosage        "10 units daily" ;
+    kg:formularyTier 2 ;
+    kg:treats        kg:AliceDiagnosis ;
+    kg:prescribedBy  kg:DrChen .
+
+kg:Lisinopril a kg:CardiacMedication ;
+    rdfs:label       "Lisinopril" ;
+    kg:genericName   "Lisinopril" ;
+    kg:dosage        "10mg daily" ;
+    kg:formularyTier 1 ;
+    kg:treats        kg:BobDiagnosis ;
+    kg:prescribedBy  kg:DrPatel .
+
+# ── INSURANCE POLICIES ──────────────────────────────────────────────────────
+
+# John's policy covers DiabetesMedication — Metformin qualifies via OWL inference
+# (Metformin IS-A OralAntidiabetic IS-A DiabetesMedication)
+kg:JohnPolicy a kg:InsurancePolicy ;
+    rdfs:label              "John's HealthFirst Comprehensive Plan" ;
+    kg:policyNumber         "POL-2024-001" ;
+    kg:coverageType         "Comprehensive" ;
+    kg:coversConditionType  kg:Diabetes ;
+    kg:coversMedicationType kg:DiabetesMedication .
+
+kg:AlicePolicy a kg:InsurancePolicy ;
+    rdfs:label              "Alice's Basic Health Plan" ;
+    kg:policyNumber         "POL-2024-042" ;
+    kg:coverageType         "Basic" ;
+    kg:coversConditionType  kg:Diabetes ;
+    kg:coversMedicationType kg:InsulinTherapy .
+
+kg:BobPolicy a kg:InsurancePolicy ;
+    rdfs:label              "Bob's Senior Care Plan" ;
+    kg:policyNumber         "POL-2024-099" ;
+    kg:coverageType         "Senior" ;
+    kg:coversConditionType  kg:HeartDisease ;
+    kg:coversMedicationType kg:CardiacMedication .

@@ -1,0 +1,113 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix kg:   <http://kg-concepts.org/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ── PERSON SHAPE ────────────────────────────────────────────────────────────
+# Every Person must have:
+#   - exactly one name (string)
+#   - exactly one date of birth (date)
+#   - at least one diagnosis (MedicalCondition)
+#   - at least one insurance policy
+
+kg:PersonShape a sh:NodeShape ;
+    sh:targetClass kg:Person ;
+    sh:name        "Person Shape" ;
+    sh:description "Validates that every Person has required identifying and clinical properties." ;
+
+    sh:property [
+        sh:path     kg:name ;
+        sh:name     "name" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message  "Every Person must have exactly one name (xsd:string)."
+    ] ;
+
+    sh:property [
+        sh:path     kg:dateOfBirth ;
+        sh:name     "date of birth" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message  "Every Person must have exactly one dateOfBirth (xsd:date)."
+    ] ;
+
+    sh:property [
+        sh:path     kg:hasDiagnosis ;
+        sh:name     "has diagnosis" ;
+        sh:minCount 1 ;
+        sh:class    kg:MedicalCondition ;
+        sh:message  "Every Person must have at least one diagnosis that is a MedicalCondition."
+    ] ;
+
+    sh:property [
+        sh:path     kg:hasPolicy ;
+        sh:name     "has policy" ;
+        sh:minCount 1 ;
+        sh:class    kg:InsurancePolicy ;
+        sh:message  "Every Person must be linked to at least one InsurancePolicy."
+    ] .
+
+# ── MEDICATION SHAPE ─────────────────────────────────────────────────────────
+# Every Medication must have:
+#   - exactly one generic name (string)
+#   - exactly one dosage (string)
+#   - at least one treats relationship to a MedicalCondition
+
+kg:MedicationShape a sh:NodeShape ;
+    sh:targetClass kg:Medication ;
+    sh:name        "Medication Shape" ;
+    sh:description "Validates that every Medication has required pharmaceutical properties." ;
+
+    sh:property [
+        sh:path     kg:genericName ;
+        sh:name     "generic name" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message  "Every Medication must have exactly one genericName (xsd:string)."
+    ] ;
+
+    sh:property [
+        sh:path     kg:dosage ;
+        sh:name     "dosage" ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message  "Every Medication must specify a dosage."
+    ] ;
+
+    sh:property [
+        sh:path     kg:treats ;
+        sh:name     "treats" ;
+        sh:minCount 1 ;
+        sh:class    kg:MedicalCondition ;
+        sh:message  "Every Medication must treat at least one MedicalCondition (not a Car, not a Person)."
+    ] .
+
+# ── INSURANCE POLICY SHAPE ───────────────────────────────────────────────────
+# Every InsurancePolicy must have:
+#   - exactly one policy number (string)
+#   - at least one coversMedicationType
+
+kg:InsurancePolicyShape a sh:NodeShape ;
+    sh:targetClass kg:InsurancePolicy ;
+    sh:name        "InsurancePolicy Shape" ;
+    sh:description "Validates that every InsurancePolicy has required coverage properties." ;
+
+    sh:property [
+        sh:path     kg:policyNumber ;
+        sh:name     "policy number" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message  "Every InsurancePolicy must have exactly one policyNumber."
+    ] ;
+
+    sh:property [
+        sh:path     kg:coversMedicationType ;
+        sh:name     "covers medication type" ;
+        sh:minCount 1 ;
+        sh:message  "Every InsurancePolicy must cover at least one medication type (a Medication class or instance)."
+    ] .

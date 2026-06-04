@@ -1,0 +1,171 @@
+@prefix kg:   <http://kg-concepts.org/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ── Ontology declaration ────────────────────────────────────────────────────
+
+kg: a owl:Ontology ;
+    rdfs:label "Healthcare Knowledge Graph Ontology" ;
+    rdfs:comment "Teaching ontology — John's insurance coverage question for Project 03." .
+
+# ── DOMAIN CLASSES ──────────────────────────────────────────────────────────
+# Unified vocabulary: terms from hospital + insurance mapped to these classes.
+
+kg:Person a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:comment "A human individual. Maps to: Patient (hospital), Member (insurance)." .
+
+kg:MedicalCondition a owl:Class ;
+    rdfs:label "Medical Condition" ;
+    rdfs:comment "A diagnosed health condition. Maps to: Diagnosis (hospital), Condition (insurance)." .
+
+# --- Condition taxonomy (is-a hierarchy) ---
+
+kg:Diabetes a owl:Class ;
+    rdfs:subClassOf kg:MedicalCondition ;
+    rdfs:label "Diabetes" ;
+    rdfs:comment "Metabolic disease with high blood sugar. Subclass of MedicalCondition." .
+
+kg:Type1Diabetes a owl:Class ;
+    rdfs:subClassOf kg:Diabetes ;
+    rdfs:label "Type 1 Diabetes" ;
+    rdfs:comment "Autoimmune form of diabetes (ICD-10: E10). Subclass of Diabetes." .
+
+kg:Type2Diabetes a owl:Class ;
+    rdfs:subClassOf kg:Diabetes ;
+    rdfs:label "Type 2 Diabetes" ;
+    rdfs:comment "Adult-onset form of diabetes (ICD-10: E11). Subclass of Diabetes." .
+
+kg:HeartDisease a owl:Class ;
+    rdfs:subClassOf kg:MedicalCondition ;
+    rdfs:label "Heart Disease" ;
+    rdfs:comment "Cardiovascular conditions. Subclass of MedicalCondition." .
+
+kg:Hypertension a owl:Class ;
+    rdfs:subClassOf kg:HeartDisease ;
+    rdfs:label "Hypertension" ;
+    rdfs:comment "High blood pressure (ICD-10: I10). Subclass of HeartDisease." .
+
+# --- Medication taxonomy (is-a hierarchy) ---
+
+kg:Medication a owl:Class ;
+    rdfs:label "Medication" ;
+    rdfs:comment "A pharmaceutical drug. Maps to: Drug (hospital), Prescription (insurance)." .
+
+kg:DiabetesMedication a owl:Class ;
+    rdfs:subClassOf kg:Medication ;
+    rdfs:label "Diabetes Medication" ;
+    rdfs:comment "Medication used to treat diabetes. Subclass of Medication." .
+
+kg:OralAntidiabetic a owl:Class ;
+    rdfs:subClassOf kg:DiabetesMedication ;
+    rdfs:label "Oral Antidiabetic" ;
+    rdfs:comment "Oral medication to lower blood sugar (e.g., Metformin). Subclass of DiabetesMedication." .
+
+kg:InsulinTherapy a owl:Class ;
+    rdfs:subClassOf kg:DiabetesMedication ;
+    rdfs:label "Insulin Therapy" ;
+    rdfs:comment "Injectable insulin for diabetes. Subclass of DiabetesMedication." .
+
+kg:CardiacMedication a owl:Class ;
+    rdfs:subClassOf kg:Medication ;
+    rdfs:label "Cardiac Medication" ;
+    rdfs:comment "Medication used to treat heart conditions. Subclass of Medication." .
+
+# --- Other classes ---
+
+kg:HealthcareProvider a owl:Class ;
+    rdfs:label "Healthcare Provider" ;
+    rdfs:comment "A licensed medical professional or facility. Maps to: Doctor (hospital), Network Provider (insurance)." .
+
+kg:InsurancePolicy a owl:Class ;
+    rdfs:label "Insurance Policy" ;
+    rdfs:comment "A contract defining healthcare coverage terms." .
+
+# ── OBJECT PROPERTIES ───────────────────────────────────────────────────────
+
+kg:hasDiagnosis a owl:ObjectProperty ;
+    rdfs:domain kg:Person ;
+    rdfs:range  kg:MedicalCondition ;
+    rdfs:label  "has diagnosis" ;
+    rdfs:comment "Links a person to a medical condition they have been diagnosed with." .
+
+kg:hasPolicy a owl:ObjectProperty ;
+    rdfs:domain kg:Person ;
+    rdfs:range  kg:InsurancePolicy ;
+    rdfs:label  "has policy" ;
+    rdfs:comment "Links a person to their insurance policy." .
+
+kg:treats a owl:ObjectProperty ;
+    rdfs:domain kg:Medication ;
+    rdfs:range  kg:MedicalCondition ;
+    rdfs:label  "treats" ;
+    rdfs:comment "A medication is used to treat a medical condition." .
+
+kg:prescribedBy a owl:ObjectProperty ;
+    rdfs:domain kg:Medication ;
+    rdfs:range  kg:HealthcareProvider ;
+    rdfs:label  "prescribed by" ;
+    rdfs:comment "Links a medication prescription to the provider who ordered it." .
+
+kg:coversMedicationType a owl:ObjectProperty ;
+    rdfs:domain kg:InsurancePolicy ;
+    rdfs:range  kg:Medication ;
+    rdfs:label  "covers medication type" ;
+    rdfs:comment "The policy covers medications of this class (and all subclasses via OWL)." .
+
+kg:coversConditionType a owl:ObjectProperty ;
+    rdfs:domain kg:InsurancePolicy ;
+    rdfs:range  kg:MedicalCondition ;
+    rdfs:label  "covers condition type" ;
+    rdfs:comment "The policy covers treatment for this condition class." .
+
+# ── DATATYPE PROPERTIES ─────────────────────────────────────────────────────
+
+kg:name a owl:DatatypeProperty ;
+    rdfs:domain kg:Person ;
+    rdfs:range  xsd:string ;
+    rdfs:label  "name" .
+
+kg:dateOfBirth a owl:DatatypeProperty ;
+    rdfs:domain kg:Person ;
+    rdfs:range  xsd:date ;
+    rdfs:label  "date of birth" .
+
+kg:icdCode a owl:DatatypeProperty ;
+    rdfs:domain kg:MedicalCondition ;
+    rdfs:range  xsd:string ;
+    rdfs:label  "ICD code" .
+
+kg:genericName a owl:DatatypeProperty ;
+    rdfs:domain kg:Medication ;
+    rdfs:range  xsd:string ;
+    rdfs:label  "generic name" .
+
+kg:dosage a owl:DatatypeProperty ;
+    rdfs:domain kg:Medication ;
+    rdfs:range  xsd:string ;
+    rdfs:label  "dosage" .
+
+kg:formularyTier a owl:DatatypeProperty ;
+    rdfs:domain kg:Medication ;
+    rdfs:range  xsd:integer ;
+    rdfs:label  "formulary tier" ;
+    rdfs:comment "1 = preferred generic, 2 = non-preferred, 3 = brand, 4 = specialty." .
+
+kg:policyNumber a owl:DatatypeProperty ;
+    rdfs:domain kg:InsurancePolicy ;
+    rdfs:range  xsd:string ;
+    rdfs:label  "policy number" .
+
+kg:coverageType a owl:DatatypeProperty ;
+    rdfs:domain kg:InsurancePolicy ;
+    rdfs:range  xsd:string ;
+    rdfs:label  "coverage type" .
+
+kg:specialty a owl:DatatypeProperty ;
+    rdfs:domain kg:HealthcareProvider ;
+    rdfs:range  xsd:string ;
+    rdfs:label  "specialty" .

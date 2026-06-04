@@ -1,0 +1,64 @@
+@prefix kg:   <http://kg-concepts.org/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.org/> .
+
+# ── INVALID DATA FOR SHACL DEMONSTRATION ────────────────────────────────────
+# These records intentionally violate the shapes in shapes.ttl.
+
+# Violation 1: Person without a name
+# Violates PersonShape → name minCount 1
+kg:PatientMissingName a kg:Person ;
+    rdfs:label     "Patient with no name" ;
+    kg:dateOfBirth "1990-01-15"^^xsd:date ;
+    kg:hasDiagnosis kg:SomeCondition ;
+    kg:hasPolicy    kg:SomePolicy .
+
+# Supporting nodes for the invalid records
+kg:SomeCondition a kg:MedicalCondition ;
+    rdfs:label "Some condition" ;
+    kg:icdCode "Z99" .
+
+kg:SomePolicy a kg:InsurancePolicy ;
+    rdfs:label      "Some policy" ;
+    kg:policyNumber "POL-INVALID" ;
+    kg:coversMedicationType kg:Medication .
+
+# Violation 2: Person diagnosed with a Car (wrong type)
+# Violates PersonShape → hasDiagnosis must be a MedicalCondition
+kg:PatientWithCarDiagnosis a kg:Person ;
+    rdfs:label      "Patient with wrong diagnosis type" ;
+    kg:name         "Error Patient" ;
+    kg:dateOfBirth  "1985-06-15"^^xsd:date ;
+    kg:hasDiagnosis ex:RedCar ;
+    kg:hasPolicy    kg:SomePolicy .
+
+# The "car" — not a MedicalCondition
+ex:RedCar a ex:Automobile ;
+    rdfs:label "Red Car" .
+
+# Violation 3: Medication missing required dosage
+# Violates MedicationShape → dosage minCount 1
+kg:MedicationNoDosage a kg:OralAntidiabetic ;
+    rdfs:label     "Glipizide (no dosage specified)" ;
+    kg:genericName "Glipizide" ;
+    kg:treats      kg:SomeCondition .
+    # Missing: kg:dosage
+
+# Violation 4: Person with no policy
+# Violates PersonShape → hasPolicy minCount 1
+kg:PatientNoPolicy a kg:Person ;
+    rdfs:label      "Uninsured Patient" ;
+    kg:name         "Uninsured Patient" ;
+    kg:dateOfBirth  "2000-09-30"^^xsd:date ;
+    kg:hasDiagnosis kg:SomeCondition .
+    # Missing: kg:hasPolicy
+
+# Violation 5: InsurancePolicy with no policyNumber
+# Violates InsurancePolicyShape → policyNumber minCount 1
+kg:PolicyNoNumber a kg:InsurancePolicy ;
+    rdfs:label              "Policy without number" ;
+    kg:coverageType         "Basic" ;
+    kg:coversMedicationType kg:Medication .
+    # Missing: kg:policyNumber

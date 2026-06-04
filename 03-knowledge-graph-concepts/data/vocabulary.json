@@ -1,0 +1,73 @@
+{
+  "source_systems": {
+    "hospital": {
+      "name": "City General Hospital",
+      "system": "Epic EHR",
+      "color": "#2471A3",
+      "terms": {
+        "Patient":           { "unified": "Person",             "example": "John Smith, admitted 2024-03-15" },
+        "Diagnosis":         { "unified": "MedicalCondition",   "example": "Type 2 Diabetes (ICD-10: E11)" },
+        "Drug":              { "unified": "Medication",          "example": "Metformin 500mg twice daily" },
+        "Prescribing Doctor":{ "unified": "HealthcareProvider", "example": "Dr. Sarah Chen, MD" },
+        "Visit":             { "unified": "ClinicalEncounter",  "example": "Outpatient visit, 2024-03-15" }
+      }
+    },
+    "insurance": {
+      "name": "HealthFirst Insurance",
+      "system": "Facets",
+      "color": "#1E8449",
+      "terms": {
+        "Member":           { "unified": "Person",             "example": "John Smith, Policy POL-2024-001" },
+        "Condition":        { "unified": "MedicalCondition",   "example": "Diabetes Mellitus" },
+        "Prescription":     { "unified": "Medication",          "example": "Metformin HCl, Formulary Tier 1" },
+        "Network Provider": { "unified": "HealthcareProvider", "example": "In-Network Physician" },
+        "Claim":            { "unified": "ClinicalEncounter",  "example": "Claim #CLM-789456" }
+      }
+    }
+  },
+  "unified_vocabulary": {
+    "Person": {
+      "definition": "A human individual who may be a patient, insurance member, or covered party",
+      "maps_from": ["Patient", "Member", "Covered Party", "Subscriber", "Beneficiary"],
+      "key_properties": ["name", "dateOfBirth", "memberId"],
+      "color": "#2E86C1"
+    },
+    "MedicalCondition": {
+      "definition": "A diagnosed health condition or disease affecting a person",
+      "maps_from": ["Diagnosis", "Condition", "Disease", "Illness", "Ailment"],
+      "key_properties": ["icdCode", "conditionName", "diagnosisDate"],
+      "color": "#E74C3C"
+    },
+    "Medication": {
+      "definition": "A pharmaceutical drug prescribed for treatment",
+      "maps_from": ["Drug", "Prescription", "Medicine", "Pharmaceutical", "Rx"],
+      "key_properties": ["genericName", "dosage", "formularyTier"],
+      "color": "#27AE60"
+    },
+    "HealthcareProvider": {
+      "definition": "A licensed medical professional or healthcare facility",
+      "maps_from": ["Prescribing Doctor", "Network Provider", "Physician", "Hospital", "Clinic"],
+      "key_properties": ["npi", "providerName", "specialty"],
+      "color": "#8E44AD"
+    },
+    "InsurancePolicy": {
+      "definition": "A contract defining healthcare coverage terms and benefit structures",
+      "maps_from": ["Policy", "Plan", "Coverage", "Benefit", "Contract"],
+      "key_properties": ["policyNumber", "effectiveDate", "coverageType"],
+      "color": "#E67E22"
+    },
+    "ClinicalEncounter": {
+      "definition": "A recorded interaction between a patient and the healthcare system",
+      "maps_from": ["Visit", "Claim", "Encounter", "Appointment", "Episode"],
+      "key_properties": ["encounterDate", "encounterType", "claimId"],
+      "color": "#16A085"
+    }
+  },
+  "silo_problem": {
+    "query": "Is John's Metformin prescription covered?",
+    "hospital_perspective": "John (Patient) has Diagnosis: Type 2 Diabetes. Drug: Metformin prescribed.",
+    "insurance_perspective": "Member has Condition: Diabetes Mellitus. Looking for 'Patient' — not found.",
+    "failure_reason": "Hospital says 'Patient', insurance says 'Member'. Same person, different terms. Systems cannot join.",
+    "result": "Query fails — fragmented context prevents cross-system answer."
+  }
+}
